@@ -3,12 +3,83 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SPORTIKA — Registration Details &amp; QR</title>
+  <title>Registration Details &amp; QR — SPORTIKA</title>
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/forms.css">
 </head>
 <body>
-  <main><h1>Registration Details &amp; Constant QR</h1><p>Displays verification status and unlocks team QR code after full verification (Stage 8).</p></main>
+  <div class="portal-shell">
+    <aside class="sidebar">
+      <a class="sidebar-brand" href="/team-leader/dashboard.html">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>SPORTIKA</span>
+      </a>
+      <span class="role-tag">Team Leader</span>
+      <nav class="sidebar-nav" aria-label="Team Leader Navigation">
+        <a class="sidebar-link" href="/team-leader/dashboard.html">Dashboard</a>
+        <a class="sidebar-link" href="/team-leader/registration.html">Register Team</a>
+        <a class="sidebar-link active" href="/team-leader/registration-details.html">Status &amp; QR</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <strong id="sidebar-user-name">Loading...</strong>
+          <span id="sidebar-user-email"></span>
+        </div>
+        <button id="sidebar-logout-btn" type="button" class="btn btn-sidebar-logout">Sign out</button>
+      </div>
+    </aside>
+
+    <main class="portal-main">
+      <header class="portal-header">
+        <div>
+          <h1 id="team-heading">Team Registration Details</h1>
+          <p id="team-subheading">View player document status, submit for verification, and access your constant QR code.</p>
+        </div>
+        <button id="submit-team-btn" type="button" class="btn btn-primary hidden">Submit for Verification</button>
+      </header>
+
+      <div id="page-alert" class="alert hidden" role="alert"></div>
+
+      <div id="details-container" class="portal-stack hidden">
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Team Overview</h2>
+            <span id="team-status-badge"></span>
+          </div>
+          <div id="team-meta" class="detail-meta-grid"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Player Documents (NOC &amp; Student ID)</h2>
+            <span id="docs-progress-label" class="kpi-sub"></span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Code</th>
+                  <th>Player Name</th>
+                  <th>NOC Status</th>
+                  <th>Student ID Status</th>
+                </tr>
+              </thead>
+              <tbody id="players-tbody"></tbody>
+            </table>
+          </div>
+          <p class="kpi-sub">Private Google Drive upload &amp; viewing controls connect in Stage 7.</p>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head"><h2>Constant Event-Day QR Code</h2></div>
+          <div id="qr-panel" class="qr-locked-box">
+            Your team QR code unlocks automatically once every player has <strong>both NOC and Student ID</strong> verified digitally.
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
   <script type="module" src="/js/team-leader/registration-details.js"></script>
 </body>
 </html>

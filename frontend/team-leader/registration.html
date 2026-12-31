@@ -3,12 +3,84 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SPORTIKA — Team Registration</title>
+  <title>Register Team — SPORTIKA</title>
   <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
   <link rel="stylesheet" href="/css/forms.css">
 </head>
 <body>
-  <main><h1>Team Registration</h1><p>Player details, NOC &amp; Student ID upload form placeholder (Stage 6 &amp; Stage 7).</p></main>
+  <div class="portal-shell">
+    <aside class="sidebar">
+      <a class="sidebar-brand" href="/team-leader/dashboard.html">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>SPORTIKA</span>
+      </a>
+      <span class="role-tag">Team Leader</span>
+      <nav class="sidebar-nav" aria-label="Team Leader Navigation">
+        <a class="sidebar-link" href="/team-leader/dashboard.html">Dashboard</a>
+        <a class="sidebar-link active" href="/team-leader/registration.html">Register Team</a>
+        <a class="sidebar-link" href="/team-leader/registration-details.html">Status &amp; QR</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <strong id="sidebar-user-name">Loading...</strong>
+          <span id="sidebar-user-email"></span>
+        </div>
+        <button id="sidebar-logout-btn" type="button" class="btn btn-sidebar-logout">Sign out</button>
+      </div>
+    </aside>
+
+    <main class="portal-main">
+      <header class="portal-header">
+        <div>
+          <h1>Register College Team</h1>
+          <p>Create your team draft and roster. You will upload each player's NOC &amp; Student ID on the next screen.</p>
+        </div>
+      </header>
+
+      <div id="page-alert" class="alert hidden" role="alert"></div>
+
+      <form id="registration-form" class="portal-stack" novalidate>
+        <section class="panel">
+          <div class="panel-head"><h2>Team Details</h2></div>
+          <div class="form-grid">
+            <div class="field-sm">
+              <label for="game-id">Game *</label>
+              <select id="game-id" class="control" required>
+                <option value="">Loading active games...</option>
+              </select>
+            </div>
+            <div class="field-sm">
+              <label for="contact-number">Team Leader Contact Number *</label>
+              <input id="contact-number" class="control" type="tel" required placeholder="+91 98765 43210">
+            </div>
+            <div class="field-sm">
+              <label for="college-name">College Name *</label>
+              <input id="college-name" class="control" type="text" required placeholder="e.g. ABC Institute of Technology">
+            </div>
+            <div class="field-sm">
+              <label for="team-name">Team Name (optional)</label>
+              <input id="team-name" class="control" type="text" placeholder="e.g. Titans A">
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Player Roster (<span id="player-count">1</span> / <span id="max-players">20</span>)</h2>
+            <button id="add-player-btn" type="button" class="btn btn-secondary btn-sm">+ Add Player</button>
+          </div>
+
+          <div id="player-list" class="player-list"></div>
+
+          <div class="form-actions">
+            <span class="kpi-sub">Each player will receive a dedicated private folder for NOC &amp; Student ID.</span>
+            <button id="submit-registration-btn" type="submit" class="btn btn-primary">Create Team Draft</button>
+          </div>
+        </section>
+      </form>
+    </main>
+  </div>
   <script type="module" src="/js/team-leader/registration.js"></script>
 </body>
 </html>
