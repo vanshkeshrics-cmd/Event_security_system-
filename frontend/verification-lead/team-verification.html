@@ -3,12 +3,73 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SPORTIKA — Team Document Verification</title>
+  <title>Team Document Verification — SPORTIKA</title>
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/forms.css">
 </head>
 <body>
-  <main><h1>Team Document Verification</h1><p>Player-wise NOC &amp; Student ID review placeholder (Stage 8).</p></main>
+  <div class="portal-shell">
+    <aside class="sidebar">
+      <a class="sidebar-brand" href="/verification-lead/dashboard.html">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>SPORTIKA</span>
+      </a>
+      <span class="role-tag">Verification Lead</span>
+      <nav class="sidebar-nav" aria-label="Verification Lead Navigation">
+        <a class="sidebar-link" href="/verification-lead/dashboard.html">Assigned Teams</a>
+        <a class="sidebar-link active" href="/verification-lead/team-verification.html">Verify Docs</a>
+        <a class="sidebar-link" href="/verification-lead/attendance.html">QR Attendance</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <strong id="sidebar-user-name">Loading...</strong>
+          <span id="sidebar-user-email"></span>
+        </div>
+        <button id="sidebar-logout-btn" type="button" class="btn btn-sidebar-logout">Sign out</button>
+      </div>
+    </aside>
+
+    <main class="portal-main">
+      <header class="portal-header">
+        <div>
+          <h1 id="team-heading">Team Document Verification</h1>
+          <p>Verify each player's NOC and Student ID separately. Completion unlocks only when 100% are verified.</p>
+        </div>
+        <button id="complete-team-btn" type="button" class="btn btn-primary hidden" disabled>Mark Team Complete &amp; Issue QR</button>
+      </header>
+
+      <div id="page-alert" class="alert hidden" role="alert"></div>
+
+      <div id="verify-container" class="portal-stack hidden">
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Verification Progress</h2>
+            <span id="team-status-badge"></span>
+          </div>
+          <div id="team-meta" class="detail-meta-grid"></div>
+          <p id="progress-text" class="kpi-sub"></p>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head"><h2>Player-Wise Document Checklist</h2></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Code</th>
+                  <th>Player</th>
+                  <th>NOC</th>
+                  <th>Student ID</th>
+                </tr>
+              </thead>
+              <tbody id="verify-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
   <script type="module" src="/js/verification-lead/team-verification.js"></script>
 </body>
 </html>

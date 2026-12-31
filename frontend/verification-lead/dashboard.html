@@ -33,14 +33,12 @@
       <header class="portal-header">
         <div>
           <h1>Verification Lead Dashboard</h1>
-          <p>Review assigned teams player-by-player and record event-day attendance with QR scanning.</p>
+          <p>Review only the college teams assigned to you and mark each player's NOC &amp; Student ID separately.</p>
         </div>
         <a class="btn btn-primary" href="/verification-lead/attendance.html">Open Attendance</a>
       </header>
 
-      <div id="page-alert" class="alert alert-info">
-        You will see only teams assigned to you by the Admin. Document verification &amp; completion workflows connect in Stage 8, and QR attendance connects in Stage 9.
-      </div>
+      <div id="page-alert" class="alert hidden" role="alert"></div>
 
       <section class="panel">
         <div class="panel-head"><h2>Assigned Teams</h2></div>
@@ -51,13 +49,14 @@
                 <th>Code</th>
                 <th>College</th>
                 <th>Game</th>
-                <th>Docs Progress</th>
+                <th>Players</th>
+                <th>Docs (V / P / R)</th>
                 <th>Status</th>
                 <th>Action</th>
               </tr>
             </thead>
             <tbody id="assigned-teams-tbody">
-              <tr><td class="empty-cell" colspan="6">Assigned team listing will activate once Stage 8 verification endpoints are added.</td></tr>
+              <tr><td class="empty-cell" colspan="7">Loading assigned teams...</td></tr>
             </tbody>
           </table>
         </div>

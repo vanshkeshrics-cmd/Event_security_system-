@@ -6,7 +6,7 @@ import { requireAuth } from '../middleware/auth.js';
 import { requireRole, ROLES } from '../middleware/rbac.js';
 import { query, withTransaction } from '../services/db.js';
 import { logActivity } from '../services/audit.js';
-import { generateOpaqueQrToken, hashQrToken } from '../services/qr.js';
+import { encryptQrToken, generateOpaqueQrToken, hashQrToken } from '../services/qr.js';
 import { isValidEmail, isValidUuid, readJsonBody } from '../validators/common.validator.js';
 
 const VALID_ROLES = Object.values(ROLES);
@@ -465,6 +465,7 @@ export async function handleAdminRoutes(request, url, env, cors = {}) {
 
     const rawToken = generateOpaqueQrToken();
     const tokenHash = hashQrToken(rawToken, env.qrTokenPepper);
+    const tokenEncrypted = env.qrTokenPepper ? encryptQrToken(rawToken, env.qrTokenPepper) : null;
 
     const result = await withTransaction(async (client) => {
       const { rows: teamRows } = await client.query(
@@ -482,8 +483,8 @@ export async function handleAdminRoutes(request, url, env, cors = {}) {
       );
 
       await client.query(
-        `INSERT INTO qr_tokens (team_id, token_hash) VALUES ($1, $2)`,
-        [teamId, tokenHash]
+        `INSERT INTO qr_tokens (team_id, token_hash, token_encrypted) VALUES ($1, $2, $3)`,
+        [teamId, tokenHash, tokenEncrypted]
       );
 
       await client.query(

@@ -9,6 +9,7 @@ import { requireAuth } from '../middleware/auth.js';
 import { requireRole, ROLES } from '../middleware/rbac.js';
 import { query, withTransaction } from '../services/db.js';
 import { sendEmailEvent } from '../services/email.js';
+import { decryptQrToken, generateQrSvgDataUrl } from '../services/qr.js';
 import { isValidUuid, readJsonBody } from '../validators/common.validator.js';
 import { formatPlayerCode, validateTeamInput } from '../validators/team.validator.js';
 
@@ -361,18 +362,29 @@ export async function handleTeamsRoutes(request, url, env, cors = {}) {
     }
 
     const { rows: qrRows } = await query(
-      `SELECT id, created_at FROM qr_tokens WHERE team_id = $1 AND revoked_at IS NULL LIMIT 1`,
+      `SELECT id, token_encrypted, created_at FROM qr_tokens WHERE team_id = $1 AND revoked_at IS NULL LIMIT 1`,
       [teamId],
       env
     );
+
+    if (qrRows.length === 0) {
+      return jsonResponse({ error: 'No active QR code found for this team.' }, 404, cors);
+    }
+
+    const qrRecord = qrRows[0];
+    let qrImageDataUrl = null;
+    if (qrRecord.token_encrypted && env.qrTokenPepper) {
+      const rawToken = decryptQrToken(qrRecord.token_encrypted, env.qrTokenPepper);
+      qrImageDataUrl = await generateQrSvgDataUrl(rawToken);
+    }
 
     return jsonResponse(
       {
         teamId: team.id,
         teamCode: team.team_code,
-        qrReady: qrRows.length > 0,
-        issuedAt: qrRows[0]?.created_at || null,
-        note: 'QR payload retrieval completes in Stage 8 with encrypted token storage.',
+        qrReady: Boolean(qrImageDataUrl),
+        issuedAt: qrRecord.created_at,
+        qrImageDataUrl,
       },
       200,
       cors

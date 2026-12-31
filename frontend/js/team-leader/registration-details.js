@@ -119,8 +119,24 @@ async function loadTeam() {
   }
 
   if (team.team_status === 'COMPLETED' && team.has_qr) {
-    qrPanel.innerHTML =
-      '<strong>Verification complete!</strong> Your constant team QR code has been issued. Download rendering activates in Stage 8.';
+    try {
+      const qrData = await apiRequest(`/api/teams/${encodeURIComponent(team.id)}/qr`);
+      if (qrData?.qrImageDataUrl) {
+        qrPanel.className = 'qr-ready-box';
+        qrPanel.innerHTML = `
+          <img class="qr-preview-img" src="${escapeHtml(qrData.qrImageDataUrl)}" alt="Constant QR code for ${escapeHtml(team.team_code)}">
+          <strong>${escapeHtml(team.team_code)} — Verified Team QR</strong>
+          <p class="kpi-sub">Keep this constant QR code safe for event-day attendance check-in.</p>
+          <a class="btn btn-primary btn-sm" href="${escapeHtml(qrData.qrImageDataUrl)}" download="${escapeHtml(team.team_code)}_SPORTIKA_QR.svg">Download QR (.svg)</a>
+        `;
+      } else {
+        qrPanel.innerHTML =
+          '<strong>Verification complete!</strong> Your constant team QR has been issued (configure <code>QR_TOKEN_PEPPER</code> to enable portal download).';
+      }
+    } catch {
+      qrPanel.innerHTML =
+        '<strong>Verification complete!</strong> Unable to load QR image right now. Please refresh or contact Admin.';
+    }
   }
 
   container.classList.remove('hidden');
