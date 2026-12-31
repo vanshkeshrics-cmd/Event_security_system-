@@ -3,12 +3,67 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SPORTIKA Verification Lead — Dashboard</title>
+  <title>Verification Lead Dashboard — SPORTIKA</title>
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/dashboard.css">
 </head>
 <body>
-  <main><h1>Assigned Teams</h1><p>Placeholder (Stage 5 &amp; Stage 8).</p></main>
+  <div class="portal-shell">
+    <aside class="sidebar">
+      <a class="sidebar-brand" href="/verification-lead/dashboard.html">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>SPORTIKA</span>
+      </a>
+      <span class="role-tag">Verification Lead</span>
+      <nav class="sidebar-nav" aria-label="Verification Lead Navigation">
+        <a class="sidebar-link active" href="/verification-lead/dashboard.html">Assigned Teams</a>
+        <a class="sidebar-link" href="/verification-lead/team-verification.html">Verify Docs</a>
+        <a class="sidebar-link" href="/verification-lead/attendance.html">QR Attendance</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <strong id="sidebar-user-name">Loading...</strong>
+          <span id="sidebar-user-email"></span>
+        </div>
+        <button id="sidebar-logout-btn" type="button" class="btn btn-sidebar-logout">Sign out</button>
+      </div>
+    </aside>
+
+    <main class="portal-main">
+      <header class="portal-header">
+        <div>
+          <h1>Verification Lead Dashboard</h1>
+          <p>Review assigned teams player-by-player and record event-day attendance with QR scanning.</p>
+        </div>
+        <a class="btn btn-primary" href="/verification-lead/attendance.html">Open Attendance</a>
+      </header>
+
+      <div id="page-alert" class="alert alert-info">
+        You will see only teams assigned to you by the Admin. Document verification &amp; completion workflows connect in Stage 8, and QR attendance connects in Stage 9.
+      </div>
+
+      <section class="panel">
+        <div class="panel-head"><h2>Assigned Teams</h2></div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>College</th>
+                <th>Game</th>
+                <th>Docs Progress</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="assigned-teams-tbody">
+              <tr><td class="empty-cell" colspan="6">Assigned team listing will activate once Stage 8 verification endpoints are added.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
   <script type="module" src="/js/verification-lead/dashboard.js"></script>
 </body>
 </html>

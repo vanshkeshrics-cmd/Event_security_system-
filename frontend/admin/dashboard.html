@@ -3,12 +3,96 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SPORTIKA Admin — Dashboard</title>
+  <title>Admin Dashboard — SPORTIKA</title>
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/dashboard.css">
 </head>
 <body>
-  <main><h1>Admin Dashboard</h1><p>Placeholder (Stage 5).</p></main>
+  <div class="portal-shell">
+    <aside class="sidebar">
+      <a class="sidebar-brand" href="/admin/dashboard.html">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>SPORTIKA</span>
+      </a>
+      <span class="role-tag">Admin</span>
+      <nav class="sidebar-nav" aria-label="Admin Navigation">
+        <a class="sidebar-link active" href="/admin/dashboard.html">Dashboard</a>
+        <a class="sidebar-link" href="/admin/users.html">Users</a>
+        <a class="sidebar-link" href="/admin/games.html">Games</a>
+        <a class="sidebar-link" href="/admin/teams.html">Teams</a>
+        <a class="sidebar-link" href="/admin/assignments.html">Assignments</a>
+        <a class="sidebar-link" href="/admin/attendance.html">Attendance</a>
+        <a class="sidebar-link" href="/admin/logs.html">Activity Logs</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <strong id="sidebar-user-name">Loading...</strong>
+          <span id="sidebar-user-email"></span>
+        </div>
+        <button id="sidebar-logout-btn" type="button" class="btn btn-sidebar-logout">Sign out</button>
+      </div>
+    </aside>
+
+    <main class="portal-main">
+      <header class="portal-header">
+        <div>
+          <h1>Admin Dashboard</h1>
+          <p>Live overview of registrations, document verification, and attendance.</p>
+        </div>
+      </header>
+
+      <div id="page-alert" class="alert hidden" role="alert"></div>
+
+      <div class="portal-stack">
+        <section class="kpi-grid" aria-label="Key metrics">
+          <div class="kpi-card">
+            <div class="kpi-label">Total Teams</div>
+            <div class="kpi-value" id="kpi-teams">—</div>
+            <div class="kpi-sub" id="kpi-teams-sub">Completed: —</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Active Games</div>
+            <div class="kpi-value" id="kpi-games">—</div>
+            <div class="kpi-sub" id="kpi-games-sub">Total: —</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Verified Docs</div>
+            <div class="kpi-value" id="kpi-docs">—</div>
+            <div class="kpi-sub" id="kpi-docs-sub">Pending: — · Rejected: —</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Present Headcount</div>
+            <div class="kpi-value" id="kpi-present">—</div>
+            <div class="kpi-sub" id="kpi-present-sub">Absent: —</div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Active Accounts by Role</h2>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Admins</div>
+              <div class="kpi-value" id="kpi-admins">—</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Team Leaders</div>
+              <div class="kpi-value" id="kpi-leaders">—</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Verification Leads</div>
+              <div class="kpi-value" id="kpi-leads">—</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Pending Review Teams</div>
+              <div class="kpi-value" id="kpi-review">—</div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
   <script type="module" src="/js/admin/dashboard.js"></script>
 </body>
 </html>

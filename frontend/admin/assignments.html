@@ -3,12 +3,67 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SPORTIKA Admin — Assignments</title>
+  <title>Assignments — SPORTIKA Admin</title>
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/dashboard.css">
 </head>
 <body>
-  <main><h1>Verification Lead Assignments</h1><p>Placeholder (Stage 5).</p></main>
+  <div class="portal-shell">
+    <aside class="sidebar">
+      <a class="sidebar-brand" href="/admin/dashboard.html">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>SPORTIKA</span>
+      </a>
+      <span class="role-tag">Admin</span>
+      <nav class="sidebar-nav" aria-label="Admin Navigation">
+        <a class="sidebar-link" href="/admin/dashboard.html">Dashboard</a>
+        <a class="sidebar-link" href="/admin/users.html">Users</a>
+        <a class="sidebar-link" href="/admin/games.html">Games</a>
+        <a class="sidebar-link" href="/admin/teams.html">Teams</a>
+        <a class="sidebar-link active" href="/admin/assignments.html">Assignments</a>
+        <a class="sidebar-link" href="/admin/attendance.html">Attendance</a>
+        <a class="sidebar-link" href="/admin/logs.html">Activity Logs</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <strong id="sidebar-user-name">Loading...</strong>
+          <span id="sidebar-user-email"></span>
+        </div>
+        <button id="sidebar-logout-btn" type="button" class="btn btn-sidebar-logout">Sign out</button>
+      </div>
+    </aside>
+
+    <main class="portal-main">
+      <header class="portal-header">
+        <div>
+          <h1>Verification Lead Assignments</h1>
+          <p>Assign each registered team to an active Verification Lead.</p>
+        </div>
+      </header>
+
+      <div id="page-alert" class="alert hidden" role="alert"></div>
+
+      <section class="panel">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>College</th>
+                <th>Game</th>
+                <th>Current Lead</th>
+                <th>Status</th>
+                <th>Assign / Reassign</th>
+              </tr>
+            </thead>
+            <tbody id="assignments-tbody">
+              <tr><td class="empty-cell" colspan="6">Loading assignments...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
   <script type="module" src="/js/admin/assignments.js"></script>
 </body>
 </html>

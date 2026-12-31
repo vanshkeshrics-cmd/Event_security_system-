@@ -1,1 +1,3 @@
-// Team Leader dashboard script (Stage 5)
+import { guardPortal } from '../portal.js';
+
+guardPortal(['TEAM_LEADER']);

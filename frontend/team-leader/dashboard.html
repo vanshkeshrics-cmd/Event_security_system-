@@ -3,12 +3,69 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SPORTIKA Team Leader — Dashboard</title>
+  <title>Team Leader Dashboard — SPORTIKA</title>
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/dashboard.css">
 </head>
 <body>
-  <main><h1>Team Leader Dashboard</h1><p>Placeholder (Stage 5).</p></main>
+  <div class="portal-shell">
+    <aside class="sidebar">
+      <a class="sidebar-brand" href="/team-leader/dashboard.html">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>SPORTIKA</span>
+      </a>
+      <span class="role-tag">Team Leader</span>
+      <nav class="sidebar-nav" aria-label="Team Leader Navigation">
+        <a class="sidebar-link active" href="/team-leader/dashboard.html">Dashboard</a>
+        <a class="sidebar-link" href="/team-leader/registration.html">Register Team</a>
+        <a class="sidebar-link" href="/team-leader/registration-details.html">Status &amp; QR</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <strong id="sidebar-user-name">Loading...</strong>
+          <span id="sidebar-user-email"></span>
+        </div>
+        <button id="sidebar-logout-btn" type="button" class="btn btn-sidebar-logout">Sign out</button>
+      </div>
+    </aside>
+
+    <main class="portal-main">
+      <header class="portal-header">
+        <div>
+          <h1>Team Leader Dashboard</h1>
+          <p>Register your college team, upload player NOC &amp; Student IDs, and unlock your team QR after verification.</p>
+        </div>
+        <a class="btn btn-primary" href="/team-leader/registration.html">Register Team</a>
+      </header>
+
+      <div id="page-alert" class="alert alert-info">
+        Your account is authenticated and active. Team registration &amp; document uploads connect in Stages 6–7, and your constant QR code unlocks once every player's NOC &amp; Student ID are verified.
+      </div>
+
+      <section class="kpi-grid" aria-label="Team workflow overview">
+        <div class="kpi-card">
+          <div class="kpi-label">Step 1</div>
+          <div class="kpi-value">Roster</div>
+          <div class="kpi-sub">Select game, enter college &amp; players</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Step 2</div>
+          <div class="kpi-value">Docs</div>
+          <div class="kpi-sub">Private NOC + Student ID per player</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Step 3</div>
+          <div class="kpi-value">Verify</div>
+          <div class="kpi-sub">Reviewed by assigned Verification Lead</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Step 4</div>
+          <div class="kpi-value">QR Code</div>
+          <div class="kpi-sub">Sent via Gmail once 100% verified</div>
+        </div>
+      </section>
+    </main>
+  </div>
   <script type="module" src="/js/team-leader/dashboard.js"></script>
 </body>
 </html>

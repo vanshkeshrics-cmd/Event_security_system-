@@ -1,1 +1,3 @@
-// Verification Lead assigned teams dashboard script (Stage 5 & 8)
+import { guardPortal } from '../portal.js';
+
+guardPortal(['VERIFICATION_LEAD']);
