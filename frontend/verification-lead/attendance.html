@@ -3,12 +3,97 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SPORTIKA — QR Attendance</title>
+  <title>QR Attendance — SPORTIKA</title>
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/forms.css">
 </head>
 <body>
-  <main><h1>Event-Day QR Attendance</h1><p>QR scanner and Present/Absent checklist placeholder (Stage 9).</p></main>
+  <div class="portal-shell">
+    <aside class="sidebar">
+      <a class="sidebar-brand" href="/verification-lead/dashboard.html">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>SPORTIKA</span>
+      </a>
+      <span class="role-tag">Verification Lead</span>
+      <nav class="sidebar-nav" aria-label="Verification Lead Navigation">
+        <a class="sidebar-link" href="/verification-lead/dashboard.html">Assigned Teams</a>
+        <a class="sidebar-link" href="/verification-lead/team-verification.html">Verify Docs</a>
+        <a class="sidebar-link active" href="/verification-lead/attendance.html">QR Attendance</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <strong id="sidebar-user-name">Loading...</strong>
+          <span id="sidebar-user-email"></span>
+        </div>
+        <button id="sidebar-logout-btn" type="button" class="btn btn-sidebar-logout">Sign out</button>
+      </div>
+    </aside>
+
+    <main class="portal-main">
+      <header class="portal-header">
+        <div>
+          <h1>Event-Day QR Attendance</h1>
+          <p>Scan a verified team's constant QR code, mark each player Present or Absent, and save final headcount.</p>
+        </div>
+      </header>
+
+      <div id="page-alert" class="alert hidden" role="alert"></div>
+
+      <div class="portal-stack">
+        <section class="panel scanner-box">
+          <div class="panel-head">
+            <h2>Scan Team QR Code</h2>
+            <div class="row-actions">
+              <button id="start-scan-btn" type="button" class="btn btn-primary btn-sm">Start Camera</button>
+              <button id="stop-scan-btn" type="button" class="btn btn-secondary btn-sm hidden">Stop Camera</button>
+            </div>
+          </div>
+
+          <video id="qr-video" class="scanner-video hidden" playsinline muted></video>
+
+          <form id="manual-scan-form" class="inline-form">
+            <div class="field-sm">
+              <label for="qr-token-input">Manual QR Token Lookup</label>
+              <input id="qr-token-input" class="control" type="text" placeholder="Paste scanned opaque QR token" required>
+            </div>
+            <div class="field-sm">
+              <label for="session-id-input">Event Session</label>
+              <input id="session-id-input" class="control" type="text" value="MAIN" maxlength="40">
+            </div>
+            <button id="lookup-btn" type="submit" class="btn btn-secondary">Load Team</button>
+          </form>
+        </section>
+
+        <section id="roster-panel" class="panel hidden">
+          <div class="panel-head">
+            <h2 id="roster-heading">Team Roster</h2>
+            <span id="roster-status-badge"></span>
+          </div>
+
+          <div id="team-meta" class="detail-meta-grid"></div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Code</th>
+                  <th>Player Name</th>
+                  <th>Attendance Status</th>
+                </tr>
+              </thead>
+              <tbody id="roster-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="headcount-bar">
+            <span id="headcount-label">Present: 0 / 0 · Absent: 0</span>
+            <button id="save-attendance-btn" type="button" class="btn btn-primary">Save Attendance</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
   <script type="module" src="/js/verification-lead/attendance.js"></script>
 </body>
 </html>

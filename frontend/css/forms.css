@@ -122,6 +122,48 @@
   font-size: 0.82rem;
 }
 
+.scanner-box {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.scanner-video {
+  width: 100%;
+  max-width: 380px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: #0b192c;
+}
+
+.attendance-radios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.attendance-radios label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+}
+
+.headcount-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0.9rem 1rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  color: var(--navy);
+}
+
 .doc-cell-note {
   font-size: 0.78rem;
   color: var(--danger);
