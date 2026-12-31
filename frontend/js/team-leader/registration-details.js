@@ -1,4 +1,5 @@
-import { apiRequest } from '../api.js';
+import { apiRequest, openAuthenticatedDocument } from '../api.js';
+import { CONFIG } from '../config.js';
 import { formatDateTime, guardPortal, statusBadge } from '../portal.js';
 import { escapeHtml, hideAlert, setButtonLoading, showAlert } from '../ui.js';
 
@@ -13,14 +14,62 @@ const qrPanel = document.getElementById('qr-panel');
 
 const params = new URLSearchParams(window.location.search);
 let teamId = params.get('id');
+let currentUser = null;
+let currentTeam = null;
 
-function renderDocCell(doc) {
-  if (!doc) return '<span class="badge badge-draft">Not uploaded</span>';
-  const note =
-    doc.verification_status === 'REJECTED' && doc.rejection_reason
-      ? `<div class="doc-cell-note">${escapeHtml(doc.rejection_reason)}</div>`
+function formatBytes(bytes) {
+  const n = Number(bytes || 0);
+  if (n < 1024) return `${n} B`;
+  if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
+  return `${(n / (1024 * 1024)).toFixed(2)} MB`;
+}
+
+function renderDocCell(player, docType, doc) {
+  const isOwner = currentUser?.role === 'TEAM_LEADER' && currentUser.id === currentTeam?.team_leader_id;
+  const allowUpload =
+    isOwner &&
+    (currentTeam.team_status === 'DRAFT' ||
+      currentTeam.team_status === 'ACTION_REQUIRED' ||
+      (['SUBMITTED', 'UNDER_REVIEW'].includes(currentTeam.team_status) && doc?.verification_status === 'REJECTED'));
+  const allowDelete =
+    doc &&
+    (currentUser?.role === 'ADMIN' ||
+      (isOwner && ['DRAFT', 'ACTION_REQUIRED'].includes(currentTeam.team_status)));
+
+  const statusHtml = doc
+    ? `${statusBadge(doc.verification_status)} <div class="doc-meta">${escapeHtml(formatBytes(doc.file_size))}</div>`
+    : '<span class="badge badge-draft">Not uploaded</span>';
+
+  const noteHtml =
+    doc?.verification_status === 'REJECTED' && doc.rejection_reason
+      ? `<div class="doc-cell-note">Reason: ${escapeHtml(doc.rejection_reason)}</div>`
       : '';
-  return `${statusBadge(doc.verification_status)} ${note}`;
+
+  const actions = [];
+  if (doc) {
+    actions.push(
+      `<button type="button" class="btn btn-secondary btn-sm" data-action="view-doc" data-doc-id="${escapeHtml(doc.id)}">View</button>`
+    );
+  }
+  if (allowDelete) {
+    actions.push(
+      `<button type="button" class="btn btn-secondary btn-sm" data-action="delete-doc" data-doc-id="${escapeHtml(doc.id)}">Delete</button>`
+    );
+  }
+
+  const uploadHtml = allowUpload
+    ? `<div class="row-actions">
+         <input type="file" class="doc-file-input" accept=".pdf,.jpg,.jpeg,.png" data-file-for="${escapeHtml(player.id)}:${escapeHtml(docType)}">
+         <button type="button" class="btn btn-primary btn-sm" data-action="upload-doc" data-player-id="${escapeHtml(player.id)}" data-doc-type="${escapeHtml(docType)}">${doc ? 'Replace' : 'Upload'}</button>
+       </div>`
+    : '';
+
+  return `<div class="doc-widget">
+    <div>${statusHtml}</div>
+    ${noteHtml}
+    ${actions.length ? `<div class="row-actions">${actions.join('')}</div>` : ''}
+    ${uploadHtml}
+  </div>`;
 }
 
 async function loadTeam() {
@@ -34,6 +83,7 @@ async function loadTeam() {
   }
 
   const data = await apiRequest(`/api/teams/${encodeURIComponent(teamId)}`);
+  currentTeam = data.team;
   const { team, players, progress } = data;
 
   document.getElementById('team-heading').textContent = `${team.team_code} — ${team.college_name}`;
@@ -56,13 +106,13 @@ async function loadTeam() {
         <tr>
           <td><span class="code-text">${escapeHtml(p.player_code)}</span></td>
           <td><strong>${escapeHtml(p.player_name)}</strong></td>
-          <td>${renderDocCell(noc)}</td>
-          <td>${renderDocCell(sid)}</td>
+          <td>${renderDocCell(p, 'NOC', noc)}</td>
+          <td>${renderDocCell(p, 'STUDENT_ID', sid)}</td>
         </tr>`;
     })
     .join('');
 
-  if (['DRAFT', 'ACTION_REQUIRED'].includes(team.team_status)) {
+  if (currentUser?.role === 'TEAM_LEADER' && ['DRAFT', 'ACTION_REQUIRED'].includes(team.team_status)) {
     submitTeamBtn.classList.remove('hidden');
   } else {
     submitTeamBtn.classList.add('hidden');
@@ -75,6 +125,72 @@ async function loadTeam() {
 
   container.classList.remove('hidden');
 }
+
+playersTbody?.addEventListener('click', async (event) => {
+  const btn = event.target.closest('button[data-action]');
+  if (!btn) return;
+  hideAlert(alertBox);
+
+  const action = btn.dataset.action;
+
+  if (action === 'view-doc') {
+    setButtonLoading(btn, true, 'Opening...');
+    try {
+      await openAuthenticatedDocument(btn.dataset.docId);
+    } catch (err) {
+      showAlert(alertBox, err?.message || 'Unable to open document.', 'error');
+    } finally {
+      setButtonLoading(btn, false);
+    }
+    return;
+  }
+
+  if (action === 'delete-doc') {
+    setButtonLoading(btn, true, 'Deleting...');
+    try {
+      await apiRequest(`/api/documents/${encodeURIComponent(btn.dataset.docId)}`, { method: 'DELETE' });
+      showAlert(alertBox, 'Document deleted.', 'info');
+      await loadTeam();
+    } catch (err) {
+      showAlert(alertBox, err?.message || 'Unable to delete document.', 'error');
+      setButtonLoading(btn, false);
+    }
+    return;
+  }
+
+  if (action === 'upload-doc') {
+    const playerId = btn.dataset.playerId;
+    const docType = btn.dataset.docType;
+    const input = playersTbody.querySelector(`input[data-file-for="${CSS.escape(`${playerId}:${docType}`)}"]`);
+    const file = input?.files?.[0];
+    if (!file) {
+      showAlert(alertBox, 'Choose a PDF, JPG, or PNG file first.', 'warning');
+      return;
+    }
+
+    const maxBytes = CONFIG.MAX_DOCUMENT_SIZE_MB * 1024 * 1024;
+    if (file.size > maxBytes) {
+      showAlert(alertBox, `File exceeds ${CONFIG.MAX_DOCUMENT_SIZE_MB} MB limit.`, 'error');
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append('file', file);
+
+    setButtonLoading(btn, true, 'Uploading...');
+    try {
+      await apiRequest(`/api/players/${encodeURIComponent(playerId)}/documents/${encodeURIComponent(docType)}`, {
+        method: 'POST',
+        body: formData,
+      });
+      showAlert(alertBox, `${docType.replace('_', ' ')} uploaded privately.`, 'success');
+      await loadTeam();
+    } catch (err) {
+      showAlert(alertBox, err?.message || 'Upload failed.', 'error');
+      setButtonLoading(btn, false);
+    }
+  }
+});
 
 submitTeamBtn?.addEventListener('click', async () => {
   hideAlert(alertBox);
@@ -91,8 +207,8 @@ submitTeamBtn?.addEventListener('click', async () => {
 });
 
 async function init() {
-  const user = await guardPortal(['TEAM_LEADER', 'ADMIN', 'VERIFICATION_LEAD']);
-  if (!user) return;
+  currentUser = await guardPortal(['TEAM_LEADER', 'ADMIN', 'VERIFICATION_LEAD']);
+  if (!currentUser) return;
   try {
     await loadTeam();
   } catch (err) {

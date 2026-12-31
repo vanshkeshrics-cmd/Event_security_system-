@@ -33,3 +33,27 @@ export async function apiRequest(path, options = {}) {
   }
   return data;
 }
+
+export async function openAuthenticatedDocument(documentId) {
+  const token = await tokenProvider();
+  const res = await fetch(`${CONFIG.API_BASE_URL}/api/documents/${encodeURIComponent(documentId)}/view`, {
+    method: 'GET',
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
+  });
+
+  if (!res.ok) {
+    let msg = `Unable to open document (${res.status})`;
+    try {
+      const data = await res.json();
+      if (data?.error) msg = data.error;
+    } catch {
+      // ignore non-JSON error
+    }
+    throw new Error(msg);
+  }
+
+  const blob = await res.blob();
+  const objectUrl = URL.createObjectURL(blob);
+  window.open(objectUrl, '_blank', 'noopener,noreferrer');
+  setTimeout(() => URL.revokeObjectURL(objectUrl), 60_000);
+}
