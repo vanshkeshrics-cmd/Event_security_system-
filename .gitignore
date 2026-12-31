@@ -38,3 +38,15 @@ desktop.ini
 client_secret*.json
 credentials*.json
 token*.json
+
+# Private project files
+Private.txt
+
+# Google Apps Script / Gmail secrets
+*secret*
+*.pem
+*.key
+
+# Local environment files
+.env.local
+.env.production
