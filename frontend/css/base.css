@@ -1,0 +1,7 @@
+/* Shared base styles & design tokens (Stage 4) */
+:root {
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, sans-serif; line-height: 1.5; }
+main { max-width: 960px; margin: 2rem auto; padding: 0 1rem; }

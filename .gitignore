@@ -1,0 +1,40 @@
+# Environment variables & secrets (NEVER commit real secrets)
+.env
+.env.*
+!.env.example
+
+# Neon CLI local link state
+.neon
+
+# Node / package managers
+node_modules/
+npm-debug.log*
+pnpm-debug.log*
+yarn-error.log*
+
+# Build & test artifacts
+dist/
+coverage/
+*.log
+
+# Local uploads / dummy test docs (never commit student documents)
+tmp/
+uploads/
+*.pdf
+*.jpg
+*.jpeg
+*.png
+!frontend/assets/images/.gitkeep
+!frontend/assets/icons/.gitkeep
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Google credentials if ever downloaded locally
+client_secret*.json
+credentials*.json
+token*.json

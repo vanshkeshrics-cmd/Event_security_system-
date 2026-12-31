@@ -1,0 +1,15 @@
+{
+  "name": "sportika-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "SPORTIKA serverless API (plain JavaScript, ES Modules) for Neon Functions",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "check": "node --check src/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
