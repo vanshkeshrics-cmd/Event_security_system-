@@ -3,18 +3,192 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SPORTIKA — Home</title>
+  <title>SPORTIKA — Event Registration, Verification &amp; QR Attendance</title>
+  <meta name="description" content="SPORTIKA unifies college team registration, private NOC and Student ID verification, and QR-based event-day attendance in one secure portal.">
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/public.css">
 </head>
 <body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/index.html" aria-label="SPORTIKA Home">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>SPORTIKA</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a class="nav-link active" href="/index.html">Home</a>
+        <a class="nav-link" href="/about.html">About</a>
+        <a class="btn btn-primary nav-cta" href="/login.html">Portal Login</a>
+      </nav>
+    </div>
+  </header>
+
   <main>
-    <h1>SPORTIKA</h1>
-    <p>Sports event registration, document verification, and QR-based attendance.</p>
-    <nav>
-      <a href="/about.html">About</a>
-      <a href="/login.html">Login</a>
-    </nav>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Inter-College Sports Management</span>
+          <h1>Register teams. Verify documents. <span class="highlight">Check in with QR.</span></h1>
+          <p class="hero-lead">
+            SPORTIKA replaces scattered spreadsheets and manual document checks with one secure workflow — from player NOC and Student ID uploads to instant event-day attendance.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="/login.html">Sign in to Portal</a>
+            <a class="btn btn-secondary" href="/about.html">How SPORTIKA Works</a>
+          </div>
+          <div class="hero-trust" aria-label="Key security guarantees">
+            <span><i class="dot-teal" aria-hidden="true"></i> Role-based access control</span>
+            <span><i class="dot-teal" aria-hidden="true"></i> Private document storage</span>
+            <span><i class="dot-teal" aria-hidden="true"></i> Opaque QR tokens</span>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Verification and attendance pipeline">
+          <div class="hero-card-header">
+            <span class="hero-card-title">Event Workflow</span>
+            <span class="status-chip">End-to-End</span>
+          </div>
+          <ol class="pipeline-list">
+            <li class="pipeline-item">
+              <span class="step-badge">01</span>
+              <div>
+                <strong>Team &amp; Player Registration</strong>
+                <span>Team Leaders submit game, college details, and player rosters.</span>
+              </div>
+            </li>
+            <li class="pipeline-item">
+              <span class="step-badge">02</span>
+              <div>
+                <strong>Private NOC &amp; Student ID Upload</strong>
+                <span>Every player gets separate PDF, JPG, or PNG uploads in private storage.</span>
+              </div>
+            </li>
+            <li class="pipeline-item">
+              <span class="step-badge">03</span>
+              <div>
+                <strong>Player-Wise Verification</strong>
+                <span>Teams unlock completion only after every player's two documents are verified.</span>
+              </div>
+            </li>
+            <li class="pipeline-item">
+              <span class="step-badge">04</span>
+              <div>
+                <strong>Constant QR &amp; Attendance</strong>
+                <span>Automated confirmation unlocks a secure team QR for event-day check-in.</span>
+              </div>
+            </li>
+          </ol>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">Three Private Portals</span>
+          <h2>One system tailored to every role</h2>
+          <p>Access is strictly verified by the backend for every request — each account sees only the tools and records it is authorized to handle.</p>
+        </div>
+
+        <div class="card-grid-3">
+          <article class="info-card">
+            <span class="card-icon icon-navy" aria-hidden="true">AD</span>
+            <h3>Admin Portal</h3>
+            <p>Full operational oversight across events, users, teams, and audit activity.</p>
+            <ul class="feature-list">
+              <li>Create users and assign roles</li>
+              <li>Add, edit, or deactivate games</li>
+              <li>Assign teams to Verification Leads</li>
+              <li>Review attendance summaries &amp; logs</li>
+            </ul>
+          </article>
+
+          <article class="info-card">
+            <span class="card-icon icon-accent" aria-hidden="true">TL</span>
+            <h3>Team Leader Portal</h3>
+            <p>Submit college team rosters and track digital verification in one place.</p>
+            <ul class="feature-list">
+              <li>Register college team &amp; players</li>
+              <li>Upload separate NOC &amp; Student ID files</li>
+              <li>Track per-player verification status</li>
+              <li>Access team QR after full approval</li>
+            </ul>
+          </article>
+
+          <article class="info-card">
+            <span class="card-icon icon-teal" aria-hidden="true">VL</span>
+            <h3>Verification Lead Portal</h3>
+            <p>Verify assigned teams before the event and record attendance on event day.</p>
+            <ul class="feature-list">
+              <li>View only assigned college teams</li>
+              <li>Verify or reject each doc with a reason</li>
+              <li>Enforced team completion check</li>
+              <li>Integrated QR scanner &amp; headcount</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">Strict Completion Rule</span>
+          <h2>Built for accurate, fast check-in</h2>
+          <p>No team can slip through with missing or rejected paperwork. The database enforces verification rules before issuing a team QR code.</p>
+        </div>
+
+        <div class="workflow-grid">
+          <article class="workflow-step">
+            <span class="workflow-num">RULE 01</span>
+            <h3>Two Docs Per Player</h3>
+            <p>Every player record requires both an NOC file and a Student ID file validated by type, size, and content.</p>
+          </article>
+          <article class="workflow-step">
+            <span class="workflow-num">RULE 02</span>
+            <h3>Zero Bypass</h3>
+            <p>Even one pending or rejected document blocks a team from being marked completed.</p>
+          </article>
+          <article class="workflow-step">
+            <span class="workflow-num">RULE 03</span>
+            <h3>Opaque QR Security</h3>
+            <p>QR codes store random tokens only — never names, phone numbers, Student IDs, or document links.</p>
+          </article>
+          <article class="workflow-step">
+            <span class="workflow-num">RULE 04</span>
+            <h3>Audit &amp; Duplicate Guard</h3>
+            <p>Verification decisions are logged and players cannot be marked present twice in the same session.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2>Authorized user for SPORTIKA?</h2>
+            <p>Sign in with your assigned Admin, Team Leader, or Verification Lead account to access your portal.</p>
+          </div>
+          <a class="btn btn-primary" href="/login.html">Go to Login</a>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">SPORTIKA</div>
+        <p class="footer-note">Sports event registration, document verification &amp; QR attendance.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/index.html">Home</a>
+        <a href="/about.html">About</a>
+        <a href="/login.html">Login</a>
+        <a href="/forgot-password.html">Reset Password</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>

@@ -3,15 +3,136 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SPORTIKA — About</title>
+  <title>About — SPORTIKA</title>
+  <meta name="description" content="Learn about SPORTIKA's purpose, privacy-first design, and architecture.">
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/public.css">
 </head>
 <body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/index.html" aria-label="SPORTIKA Home">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>SPORTIKA</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a class="nav-link" href="/index.html">Home</a>
+        <a class="nav-link active" href="/about.html">About</a>
+        <a class="btn btn-primary nav-cta" href="/login.html">Portal Login</a>
+      </nav>
+    </div>
+  </header>
+
   <main>
-    <h1>About SPORTIKA</h1>
-    <p>Project overview placeholder (Stage 4).</p>
-    <a href="/index.html">Back to Home</a>
+    <section class="page-banner">
+      <div class="container">
+        <span class="eyebrow">Project Overview</span>
+        <h1>About SPORTIKA</h1>
+        <p>
+          SPORTIKA is a web-based platform built to streamline college sports event registration, player-wise NOC and Student ID verification, and event-day attendance into a single reliable workflow.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="card-grid-2">
+          <article class="info-card">
+            <span class="card-icon icon-accent" aria-hidden="true">01</span>
+            <h3>Why SPORTIKA?</h3>
+            <p>
+              Manual paper files, messaging apps, and separate attendance sheets slow down event organizers and increase the risk of misplaced student documents. SPORTIKA centralizes team registration, document approval, and check-in with clear accountability.
+            </p>
+          </article>
+          <article class="info-card">
+            <span class="card-icon icon-teal" aria-hidden="true">02</span>
+            <h3>Privacy &amp; Security First</h3>
+            <p>
+              Student NOCs and IDs are sensitive files. They stay in private storage — never in public links or frontend code — and are accessed only through an authenticated backend API enforcing role-based permissions.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">System Architecture</span>
+          <h2>How the platform fits together</h2>
+          <p>Designed for simplicity, low operational cost, and strict separation between public frontend pages and private backend logic.</p>
+        </div>
+
+        <table class="stack-table">
+          <thead>
+            <tr>
+              <th>Layer</th>
+              <th>Technology</th>
+              <th>Role</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Frontend</td>
+              <td>HTML5, CSS3, Vanilla JavaScript</td>
+              <td>Responsive public pages and 3 private portals hosted on Cloudflare Pages</td>
+            </tr>
+            <tr>
+              <td>Backend API</td>
+              <td>JavaScript (ES Modules) on Neon Functions</td>
+              <td>Enforces RBAC, validates files, streams private documents, verifies QR tokens</td>
+            </tr>
+            <tr>
+              <td>Database</td>
+              <td>Neon PostgreSQL</td>
+              <td>Stores profiles, games, teams, players, document metadata, QR hashes &amp; audit logs</td>
+            </tr>
+            <tr>
+              <td>Authentication</td>
+              <td>Neon Auth (Managed Better Auth)</td>
+              <td>Email sign-in, password reset, and signed EdDSA JWTs verified server-side</td>
+            </tr>
+            <tr>
+              <td>Document Storage</td>
+              <td>Private Google Drive (OAuth 2.0)</td>
+              <td>Structured private folders organized by team and player IDs</td>
+            </tr>
+            <tr>
+              <td>Notifications</td>
+              <td>Google Apps Script + Gmail</td>
+              <td>Automated notifications after registration, rejection, or full verification</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2>Ready to sign in?</h2>
+            <p>Access your Admin, Team Leader, or Verification Lead workspace.</p>
+          </div>
+          <a class="btn btn-primary" href="/login.html">Portal Login</a>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">SPORTIKA</div>
+        <p class="footer-note">Built for secure, transparent inter-college sports event management.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/index.html">Home</a>
+        <a href="/about.html">About</a>
+        <a href="/login.html">Login</a>
+        <a href="/forgot-password.html">Reset Password</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>
