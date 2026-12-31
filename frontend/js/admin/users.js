@@ -59,11 +59,17 @@ form?.addEventListener('submit', async (event) => {
     role: document.getElementById('user-role').value,
   };
 
-  setButtonLoading(submitBtn, true, 'Provisioning...');
+  setButtonLoading(submitBtn, true, 'Creating...');
   try {
-    await apiRequest('/api/admin/users', { method: 'POST', body: JSON.stringify(payload) });
+    const res = await apiRequest('/api/admin/users', { method: 'POST', body: JSON.stringify(payload) });
     form.reset();
-    showAlert(alertBox, 'User profile provisioned successfully.', 'success');
+    let msg = 'User profile provisioned successfully.';
+    if (res.authAccountCreated) {
+      msg = res.passwordResetEmailSent
+        ? 'Account created & role assigned! A set-password link has been emailed to the user.'
+        : 'Account created & role assigned! Ask the user to use Forgot Password on the login page to set their password.';
+    }
+    showAlert(alertBox, msg, 'success');
     await loadUsers();
   } catch (err) {
     showAlert(alertBox, err?.message || 'Unable to provision user.', 'error');

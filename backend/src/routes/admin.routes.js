@@ -1,6 +1,7 @@
 // Admin portal routes — strictly ADMIN role required on every endpoint.
 // Never trust client-supplied actor IDs; always derive actor from verified JWT profile.
 
+import { randomBytes } from 'node:crypto';
 import { jsonResponse } from '../config/env.js';
 import { requireAuth } from '../middleware/auth.js';
 import { requireRole, ROLES } from '../middleware/rbac.js';
@@ -122,21 +123,69 @@ export async function handleAdminRoutes(request, url, env, cors = {}) {
       [email],
       env
     );
-    if (authRows.length === 0) {
-      return jsonResponse(
-        { error: 'No Neon Auth account exists for that email yet. Have the user register in Neon Auth first.' },
-        404,
-        cors
-      );
+
+    let authUserId = authRows[0]?.id || null;
+    let authAccountCreated = false;
+    let passwordResetEmailSent = false;
+
+    if (!authUserId) {
+      if (!env.neonAuthBaseUrl) {
+        return jsonResponse({ error: 'Neon Auth URL is not configured on the backend.' }, 500, cors);
+      }
+
+      const authBase = env.neonAuthBaseUrl.replace(/\/$/, '');
+      const trustedOrigin = env.allowedOrigins[0] || env.neonAuthOrigin;
+      const randomTempPassword = `${randomBytes(24).toString('base64url')}!A1`;
+
+      const signupRes = await fetch(`${authBase}/sign-up/email`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(trustedOrigin ? { Origin: trustedOrigin } : {}),
+        },
+        body: JSON.stringify({
+          name: fullName,
+          email,
+          password: randomTempPassword,
+          rememberMe: false,
+        }),
+      });
+
+      const signupData = await signupRes.json().catch(() => null);
+      if (!signupRes.ok || !signupData?.user?.id) {
+        const msg = signupData?.message || `Unable to create Neon Auth account (${signupRes.status}).`;
+        return jsonResponse({ error: msg }, signupRes.status >= 400 ? signupRes.status : 502, cors);
+      }
+
+      authUserId = signupData.user.id;
+      authAccountCreated = true;
+
+      // Send a secure Set-Your-Password link via Neon Auth (user chooses their own password)
+      const resetRedirect = trustedOrigin ? `${trustedOrigin.replace(/\/$/, '')}/reset-password` : undefined;
+      try {
+        const resetRes = await fetch(`${authBase}/request-password-reset`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            ...(trustedOrigin ? { Origin: trustedOrigin } : {}),
+          },
+          body: JSON.stringify({
+            email,
+            ...(resetRedirect ? { redirectTo: resetRedirect } : {}),
+          }),
+        });
+        passwordResetEmailSent = resetRes.ok;
+      } catch (err) {
+        console.error('Set-password email failed:', err?.message || err);
+      }
     }
 
-    const authUser = authRows[0];
     const { rows } = await query(
       `INSERT INTO profiles (id, full_name, email, role, phone, is_active)
        VALUES ($1, $2, $3, $4, $5, TRUE)
        ON CONFLICT (id) DO NOTHING
        RETURNING id, full_name, email, role, phone, is_active, created_at`,
-      [authUser.id, fullName, email, role, phone],
+      [authUserId, fullName, email, role, phone],
       env
     );
 
@@ -150,12 +199,16 @@ export async function handleAdminRoutes(request, url, env, cors = {}) {
         action: 'USER_PROVISIONED',
         targetType: 'profile',
         targetId: rows[0].id,
-        details: { role },
+        details: { role, authAccountCreated },
       },
       env
     );
 
-    return jsonResponse({ user: rows[0] }, 201, cors);
+    return jsonResponse(
+      { user: rows[0], authAccountCreated, passwordResetEmailSent },
+      201,
+      cors
+    );
   }
 
   const userMatch = path.match(/^\/api\/admin\/users\/([^/]+)$/);
