@@ -3,6 +3,12 @@ import { defineConfig } from "@neon/config/v1";
 export default defineConfig({
   // Declare your Neon services here
   auth: true,
+  functions: {
+    api: {
+      name: "SPORTIKA API",
+      source: "backend/src/index.js",
+    },
+  },
   // Branch policy: per-branch tuning
   branch: (branch) => {
     if (branch.isDefault) {

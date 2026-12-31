@@ -9,6 +9,7 @@ import { handleDocumentsRoutes } from './routes/documents.routes.js';
 import { handleVerificationRoutes } from './routes/verification.routes.js';
 import { handleAttendanceRoutes } from './routes/attendance.routes.js';
 import { handleLogsRoutes } from './routes/logs.routes.js';
+import { query } from './services/db.js';
 
 function getCorsHeaders(request, env) {
   const origin = request.headers.get('Origin') || '';
@@ -38,18 +39,23 @@ export default {
 
     try {
       if (path === '/health' || path === '/api/health') {
-        return jsonResponse({ status: 'ok', service: 'sportika-api' }, 200, cors);
+        const { rows } = await query('SELECT 1 AS ok', [], env);
+        return jsonResponse(
+          { status: 'ok', service: 'sportika-api', db: rows[0]?.ok === 1 ? 'connected' : 'error' },
+          200,
+          cors
+        );
       }
-      if (path.startsWith('/api/auth')) return await handleAuthRoutes(request, url, env);
-      if (path.startsWith('/api/admin/logs')) return await handleLogsRoutes(request, url, env);
-      if (path.startsWith('/api/admin')) return await handleAdminRoutes(request, url, env);
-      if (path.startsWith('/api/games')) return await handleGamesRoutes(request, url, env);
-      if (path.startsWith('/api/teams')) return await handleTeamsRoutes(request, url, env);
+      if (path.startsWith('/api/auth')) return await handleAuthRoutes(request, url, env, cors);
+      if (path.startsWith('/api/admin/logs')) return await handleLogsRoutes(request, url, env, cors);
+      if (path.startsWith('/api/admin')) return await handleAdminRoutes(request, url, env, cors);
+      if (path.startsWith('/api/games')) return await handleGamesRoutes(request, url, env, cors);
+      if (path.startsWith('/api/teams')) return await handleTeamsRoutes(request, url, env, cors);
       if (path.startsWith('/api/documents') || path.includes('/documents/')) {
-        return await handleDocumentsRoutes(request, url, env);
+        return await handleDocumentsRoutes(request, url, env, cors);
       }
-      if (path.startsWith('/api/verification')) return await handleVerificationRoutes(request, url, env);
-      if (path.startsWith('/api/attendance')) return await handleAttendanceRoutes(request, url, env);
+      if (path.startsWith('/api/verification')) return await handleVerificationRoutes(request, url, env, cors);
+      if (path.startsWith('/api/attendance')) return await handleAttendanceRoutes(request, url, env, cors);
 
       return jsonResponse({ error: 'Not found' }, 404, cors);
     } catch (err) {

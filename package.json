@@ -1,6 +1,9 @@
 {
   "dependencies": {
     "@neon/config": "^1.20.2",
-    "@neon/env": "^2.2.3"
+    "@neon/env": "^2.2.3",
+    "@neon/functions": "^0.12.2",
+    "jose": "^6.3.1",
+    "pg": "^8.23.1"
   }
 }

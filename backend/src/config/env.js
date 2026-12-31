@@ -13,14 +13,26 @@ export function getEnv(runtimeEnv = process.env) {
     .map((m) => m.trim().toLowerCase())
     .filter(Boolean);
 
+  const neonAuthBaseUrl = (runtimeEnv.NEON_AUTH_BASE_URL || '').trim();
+  let neonAuthOrigin = '';
+  if (neonAuthBaseUrl) {
+    try {
+      neonAuthOrigin = new URL(neonAuthBaseUrl).origin;
+    } catch {
+      neonAuthOrigin = '';
+    }
+  }
+
   return {
     appEnv: runtimeEnv.APP_ENV || 'development',
     allowedOrigins,
     initialAdminEmail: (runtimeEnv.INITIAL_ADMIN_EMAIL || '').trim().toLowerCase(),
     initialAdminName: (runtimeEnv.INITIAL_ADMIN_NAME || 'SPORTIKA Admin').trim(),
     databaseUrl: runtimeEnv.DATABASE_URL || '',
-    neonAuthBaseUrl: runtimeEnv.NEON_AUTH_BASE_URL || '',
-    authSessionSecret: runtimeEnv.AUTH_SESSION_SECRET || '',
+    databaseUrlUnpooled: runtimeEnv.DATABASE_URL_UNPOOLED || '',
+    neonAuthBaseUrl,
+    neonAuthOrigin,
+    neonAuthJwksUrl: (runtimeEnv.NEON_AUTH_JWKS_URL || '').trim(),
     googleOauthClientId: runtimeEnv.GOOGLE_OAUTH_CLIENT_ID || '',
     googleOauthClientSecret: runtimeEnv.GOOGLE_OAUTH_CLIENT_SECRET || '',
     googleOauthRefreshToken: runtimeEnv.GOOGLE_OAUTH_REFRESH_TOKEN || '',
