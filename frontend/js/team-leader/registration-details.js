@@ -131,7 +131,7 @@ async function loadTeam() {
         `;
       } else {
         qrPanel.innerHTML =
-          '<strong>Verification complete!</strong> Your constant team QR has been issued (configure <code>QR_TOKEN_PEPPER</code> to enable portal download).';
+          '<strong>Verification complete!</strong> Your constant team QR has been issued. Please check your confirmation email or contact Admin if the QR image is unavailable.';
       }
     } catch {
       qrPanel.innerHTML =
