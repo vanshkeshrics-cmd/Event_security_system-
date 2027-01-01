@@ -63,13 +63,24 @@ form?.addEventListener('submit', async (event) => {
   try {
     const res = await apiRequest('/api/admin/users', { method: 'POST', body: JSON.stringify(payload) });
     form.reset();
-    let msg = 'User profile provisioned successfully.';
+    const notes = [];
     if (res.authAccountCreated) {
-      msg = res.passwordResetEmailSent
-        ? 'Account created & role assigned! A set-password link has been emailed to the user.'
-        : 'Account created & role assigned! Ask the user to use Forgot Password on the login page to set their password.';
+      notes.push(
+        res.passwordResetEmailSent
+          ? 'set-password link sent'
+          : 'ask user to use Forgot Password'
+      );
     }
-    showAlert(alertBox, msg, 'success');
+    if (res.welcomeEmailSent) {
+      notes.push('role welcome email sent');
+    } else {
+      notes.push('welcome email could not be sent (update Apps Script Code.gs if not yet redeployed)');
+    }
+    showAlert(
+      alertBox,
+      `User provisioned successfully (${notes.join(' · ')}).`,
+      res.welcomeEmailSent ? 'success' : 'warning'
+    );
     await loadUsers();
   } catch (err) {
     showAlert(alertBox, err?.message || 'Unable to provision user.', 'error');

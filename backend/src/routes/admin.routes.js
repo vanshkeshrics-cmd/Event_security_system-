@@ -7,6 +7,7 @@ import { requireAuth } from '../middleware/auth.js';
 import { requireRole, ROLES } from '../middleware/rbac.js';
 import { query, withTransaction } from '../services/db.js';
 import { logActivity } from '../services/audit.js';
+import { sendEmailEvent } from '../services/email.js';
 import { encryptQrToken, generateOpaqueQrToken, hashQrToken } from '../services/qr.js';
 import { isValidEmail, isValidUuid, readJsonBody } from '../validators/common.validator.js';
 
@@ -204,8 +205,33 @@ export async function handleAdminRoutes(request, url, env, cors = {}) {
       env
     );
 
+    // Automatically send role-specific welcome email via Gmail Apps Script
+    let welcomeEmailSent = false;
+    if (env.gmailAppsScriptUrl && env.gmailWebhookSecret) {
+      const portalOrigin = (env.allowedOrigins[0] || '').replace(/\/$/, '');
+      try {
+        const emailRes = await sendEmailEvent(
+          {
+            type: 'USER_INVITE',
+            to: email,
+            payload: {
+              fullName,
+              role,
+              loginUrl: portalOrigin ? `${portalOrigin}/login` : '',
+              forgotPasswordUrl: portalOrigin ? `${portalOrigin}/forgot-password` : '',
+              supportEmail: 'sportikasecurity@gmail.com',
+            },
+          },
+          env
+        );
+        welcomeEmailSent = Boolean(emailRes?.ok);
+      } catch (err) {
+        console.error('Role invite email failed:', err?.message || err);
+      }
+    }
+
     return jsonResponse(
-      { user: rows[0], authAccountCreated, passwordResetEmailSent },
+      { user: rows[0], authAccountCreated, passwordResetEmailSent, welcomeEmailSent },
       201,
       cors
     );
