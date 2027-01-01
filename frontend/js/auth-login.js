@@ -16,6 +16,15 @@ const bootstrapPanel = document.getElementById('bootstrap-panel');
 const bootstrapBtn = document.getElementById('bootstrap-btn');
 const logoutBtn = document.getElementById('logout-btn');
 
+const params = new URLSearchParams(window.location.search);
+if (params.get('reason') === 'session_expired') {
+  showAlert(
+    alertBox,
+    'Your 10-minute session expired for security. Please sign in again.',
+    'info'
+  );
+}
+
 function redirectToPortal(role) {
   const target = getPortalUrlForRole(role);
   if (!target) {

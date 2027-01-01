@@ -53,13 +53,20 @@ async function authFetch(path, options = {}) {
 }
 
 export async function fetchJwtToken() {
-  const res = await authFetch('/token', { method: 'GET' });
-  if (res.ok && res.data?.token) {
-    setStoredToken(res.data.token);
-    return res.data.token;
+  try {
+    const res = await authFetch('/token', { method: 'GET' });
+    if (res.ok && res.data?.token) {
+      setStoredToken(res.data.token);
+      return res.data.token;
+    }
+    if (res.status === 401 || res.status === 403) {
+      setStoredToken(null);
+      return null;
+    }
+    return getStoredToken();
+  } catch {
+    return getStoredToken();
   }
-  setStoredToken(null);
-  return null;
 }
 
 // Keep apiRequest wired to Neon Auth JWT automatically
