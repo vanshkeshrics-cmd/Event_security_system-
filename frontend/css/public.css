@@ -54,16 +54,42 @@
 }
 
 .hero-crest-wrap {
+  position: relative;
   display: grid;
   place-items: center;
-  max-width: 380px;
   width: 100%;
+  max-width: 340px;
+  padding-top: 0.45rem;
 }
 
-.hero-crest-svg {
-  width: min(100%, 300px);
-  height: auto;
-  filter: drop-shadow(0 10px 22px rgba(10, 25, 50, 0.35));
+.hero-arc-backdrop {
+  position: absolute;
+  bottom: 18px;
+  width: 280px;
+  height: 150px;
+  border-radius: 280px 280px 0 0;
+  border: 3px solid rgba(248, 226, 176, 0.55);
+  border-bottom: none;
+  background: radial-gradient(circle at 50% 62%, rgba(253, 224, 141, 0.36) 0%, rgba(232, 131, 42, 0.2) 40%, transparent 74%);
+  pointer-events: none;
+}
+
+.hero-arc-backdrop::before {
+  content: "";
+  position: absolute;
+  inset: 14px 14px 0 14px;
+  border-radius: 260px 260px 0 0;
+  border: 1.5px dashed rgba(255, 245, 224, 0.34);
+  border-bottom: none;
+}
+
+.hero-torch-img {
+  position: relative;
+  z-index: 1;
+  height: 235px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 24px rgba(10, 25, 50, 0.42));
 }
 
 .hero-title {
