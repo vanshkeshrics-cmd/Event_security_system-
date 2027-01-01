@@ -1,5 +1,5 @@
 /* ============================================================
-   SPORTIKA — Authentication Pages
+   NAMMA SPORTIKA (SECURITY) 2027 — Authentication Pages
    (Login, Forgot Password, Reset Password)
    ============================================================ */
 
@@ -7,21 +7,22 @@
   flex: 1;
   display: grid;
   place-items: center;
-  padding: 2.5rem 1rem 3.5rem;
+  padding: 2.75rem 1rem 3.5rem;
   background:
-    radial-gradient(circle at 80% 10%, rgba(232, 78, 27, 0.09), transparent 36%),
-    radial-gradient(circle at 15% 90%, rgba(15, 118, 110, 0.08), transparent 38%),
-    var(--bg);
+    radial-gradient(circle at 80% 15%, rgba(245, 200, 66, 0.14), transparent 36%),
+    radial-gradient(circle at 15% 85%, rgba(249, 93, 31, 0.12), transparent 38%),
+    radial-gradient(rgba(3, 12, 26, 0.4) 1.6px, transparent 1.6px) 0 0 / 16px 16px,
+    linear-gradient(180deg, #133560 0%, #0a1e38 100%);
 }
 
 .auth-card {
   width: 100%;
-  max-width: 440px;
+  max-width: 448px;
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid rgba(245, 249, 126, 0.35);
   border-radius: var(--radius-lg);
-  padding: 2.15rem 2rem;
-  box-shadow: var(--shadow-md);
+  padding: 2.2rem 2rem;
+  box-shadow: var(--shadow-lg);
 }
 
 .auth-header {
@@ -30,11 +31,15 @@
 
 .auth-header .eyebrow {
   margin-bottom: 0.9rem;
+  color: var(--flame);
+  background: var(--accent-soft);
+  border-color: rgba(249, 93, 31, 0.3);
 }
 
 .auth-header h1 {
   font-size: 1.65rem;
   font-weight: 800;
+  color: var(--navy);
   margin-bottom: 0.45rem;
 }
 
@@ -80,8 +85,8 @@
 
 .input:focus {
   outline: none;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(232, 78, 27, 0.18);
+  border-color: var(--stadium-navy);
+  box-shadow: 0 0 0 3px rgba(18, 49, 91, 0.16);
 }
 
 .input-hint {
@@ -100,13 +105,13 @@
 .checkbox-row input {
   width: 16px;
   height: 16px;
-  accent-color: var(--accent);
+  accent-color: var(--flame);
 }
 
 .auth-link {
   font-size: 0.86rem;
-  font-weight: 600;
-  color: var(--accent);
+  font-weight: 700;
+  color: var(--flame);
 }
 
 .auth-link:hover {
@@ -128,7 +133,7 @@
   margin-top: 1rem;
   text-align: center;
   font-size: 0.8rem;
-  color: var(--ink-muted);
+  color: #b7c7db;
   max-width: 440px;
 }
 
