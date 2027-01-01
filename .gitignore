@@ -25,6 +25,7 @@ uploads/
 *.jpeg
 *.png
 !frontend/assets/images/.gitkeep
+!frontend/assets/images/*.png
 !frontend/assets/icons/.gitkeep
 
 # OS & editor files

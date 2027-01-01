@@ -28,7 +28,12 @@
   color: #ffffff;
   font-weight: 800;
   letter-spacing: 0.04em;
-  font-size: 1.08rem;
+  font-size: 1.02rem;
+}
+
+.sidebar-brand .brand-logo {
+  width: 36px;
+  height: 36px;
 }
 
 .role-tag {
