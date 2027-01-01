@@ -51,11 +51,11 @@ export default {
       if (path.startsWith('/api/admin')) return await handleAdminRoutes(request, url, env, cors);
       if (path.startsWith('/api/games')) return await handleGamesRoutes(request, url, env, cors);
       if (path.startsWith('/api/teams')) return await handleTeamsRoutes(request, url, env, cors);
-      if (path.startsWith('/api/documents') || path.includes('/documents/')) {
-        return await handleDocumentsRoutes(request, url, env, cors);
-      }
       if (path.startsWith('/api/verification')) return await handleVerificationRoutes(request, url, env, cors);
       if (path.startsWith('/api/attendance')) return await handleAttendanceRoutes(request, url, env, cors);
+      if (path.startsWith('/api/documents') || path.startsWith('/api/players/')) {
+        return await handleDocumentsRoutes(request, url, env, cors);
+      }
 
       return jsonResponse({ error: 'Not found' }, 404, cors);
     } catch (err) {

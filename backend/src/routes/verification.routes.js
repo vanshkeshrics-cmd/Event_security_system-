@@ -203,7 +203,7 @@ export async function handleVerificationRoutes(request, url, env, cors = {}) {
 
       if (decision.status === 'REJECTED') {
         await client.query(`UPDATE teams SET team_status = 'ACTION_REQUIRED' WHERE id = $1`, [ctx.team_id]);
-      } else if (['SUBMITTED', 'ACTION_REQUIRED'].includes(ctx.team_status)) {
+      } else if (['DRAFT', 'SUBMITTED', 'ACTION_REQUIRED'].includes(ctx.team_status)) {
         await client.query(`UPDATE teams SET team_status = 'UNDER_REVIEW' WHERE id = $1`, [ctx.team_id]);
       }
 
