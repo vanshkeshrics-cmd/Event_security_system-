@@ -1,26 +1,21 @@
 /* ============================================================
-   NAMMA SPORTIKA (SECURITY) 2027 — Public Pages (Home & About)
+   NAMMA SPORTIKA (SECURITY) 2027 — Public Pages
+   Institutional Navy (#102442) + Professional Blue (#2457A7)
+   Clean Light Surface (#F3F6FA) + White Cards (#FFFFFF)
    ============================================================ */
 
-/* ---------- Championship 2027 Hero ---------- */
+/* ---------- Hero Section (Light Surface + Navy Headings + 2027 Framing) ---------- */
 .sportika-hero {
-  position: relative;
-  overflow: hidden;
-  padding: 3.6rem 0 3.2rem;
-  border-bottom: 1px solid rgba(242, 234, 211, 0.12);
-  background:
-    radial-gradient(circle at 50% 44%, rgba(245, 200, 66, 0.16), transparent 44%),
-    radial-gradient(circle at 50% 10%, rgba(249, 93, 31, 0.12), transparent 36%),
-    radial-gradient(rgba(3, 12, 26, 0.42) 1.7px, transparent 1.7px) 0 0 / 16px 16px,
-    linear-gradient(180deg, #133560 0%, #0d2546 65%, #091c36 100%);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 3.5rem 0 2.75rem;
 }
 
 .hero-stage {
   display: grid;
-  grid-template-columns: minmax(110px, 190px) minmax(0, 1fr) minmax(110px, 190px);
+  grid-template-columns: minmax(90px, 160px) minmax(0, 1fr) minmax(90px, 160px);
   align-items: center;
   gap: 1.5rem;
-  min-height: 410px;
 }
 
 .hero-year {
@@ -28,12 +23,11 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-weight: 900;
-  font-size: clamp(3.4rem, 6.2vw, 5.6rem);
-  line-height: 0.92;
-  letter-spacing: -0.02em;
-  color: var(--cream);
-  text-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+  font-weight: 800;
+  font-size: clamp(3.2rem, 5.6vw, 4.9rem);
+  line-height: 0.94;
+  letter-spacing: -0.025em;
+  color: rgba(16, 36, 66, 0.14);
   user-select: none;
 }
 
@@ -41,85 +35,70 @@
   display: block;
 }
 
-.hero-year span:last-child {
-  color: var(--cream-soft);
-}
-
 .hero-center {
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.15rem;
+  gap: 1rem;
 }
 
 .hero-crest-wrap {
-  position: relative;
   display: grid;
   place-items: center;
-  padding: 0.75rem 1.5rem 1.1rem;
-  max-width: 580px;
+  max-width: 380px;
   width: 100%;
 }
 
 .hero-crest-svg {
-  width: min(100%, 420px);
+  width: min(100%, 300px);
   height: auto;
-  filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.35));
 }
 
 .hero-title {
-  font-size: clamp(2.25rem, 5vw, 4.1rem);
-  font-weight: 900;
-  text-transform: uppercase;
-  letter-spacing: 0.01em;
-  line-height: 0.98;
-  color: var(--cream);
-  text-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-  margin-top: -0.65rem;
+  font-size: clamp(2rem, 4.2vw, 3.3rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+  color: var(--color-primary);
 }
 
 .hero-title .security-tag {
   display: inline-block;
-  margin-top: 0.55rem;
-  font-size: clamp(0.86rem, 1.5vw, 1.05rem);
-  font-weight: 800;
-  letter-spacing: 0.22em;
-  color: var(--stadium-deep);
-  background: linear-gradient(135deg, var(--gold) 0%, #f5c542 100%);
-  padding: 0.32rem 1.1rem;
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-secondary);
+  background: var(--accent-soft);
+  border: 1px solid #C7DBF7;
+  padding: 0.3rem 0.95rem;
   border-radius: var(--radius-pill);
-  box-shadow: 0 0 22px rgba(245, 249, 126, 0.32);
-  text-shadow: none;
 }
 
 .hero-motto {
   display: flex;
   align-items: center;
-  gap: 0.9rem;
-  font-size: 0.94rem;
-  font-weight: 700;
+  gap: 0.75rem;
+  font-size: 0.84rem;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--cream-soft);
+  color: var(--color-muted);
 }
 
 .hero-motto::before,
 .hero-motto::after {
   content: "";
-  width: 56px;
-  height: 2px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, transparent, var(--gold-strong));
-}
-
-.hero-motto::after {
-  background: linear-gradient(90deg, var(--gold-strong), transparent);
+  width: 44px;
+  height: 1px;
+  background: var(--color-border-strong);
 }
 
 .hero-lead {
-  font-size: 1.02rem;
-  color: #cdd8e8;
+  font-size: 1rem;
+  color: var(--color-text);
   max-width: 560px;
 }
 
@@ -127,163 +106,162 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.85rem;
-  margin-top: 0.25rem;
+  gap: 0.75rem;
+  margin-top: 0.3rem;
 }
 
 .hero-scroll-hint {
-  margin: 1.75rem auto 0;
-  width: 40px;
-  height: 40px;
+  margin: 1.85rem auto 0;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
-  border: 1px solid rgba(242, 234, 211, 0.28);
+  border: 1px solid var(--color-border-strong);
   display: grid;
   place-items: center;
-  color: var(--gold);
-  background: rgba(11, 31, 59, 0.55);
-  transition: transform 0.16s ease, border-color 0.16s ease;
+  color: var(--color-secondary);
+  background: var(--color-surface);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
 .hero-scroll-hint:hover {
-  transform: translateY(3px);
-  border-color: var(--gold);
+  border-color: var(--color-secondary);
+  background: var(--accent-soft);
 }
 
 /* ---------- Eyebrow ---------- */
 .eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  font-size: 0.76rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
+  gap: 0.4rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--gold);
-  background: rgba(245, 249, 126, 0.1);
-  border: 1px solid rgba(245, 249, 126, 0.32);
-  padding: 0.34rem 0.85rem;
+  color: var(--color-secondary);
+  background: var(--accent-soft);
+  border: 1px solid #C7DBF7;
+  padding: 0.3rem 0.78rem;
   border-radius: var(--radius-pill);
-  margin-bottom: 1.05rem;
+  margin-bottom: 0.9rem;
 }
 
 /* ---------- Sections ---------- */
 .section {
-  padding: 4rem 0;
+  padding: 3.5rem 0;
 }
 
 .section-alt {
-  background: rgba(8, 22, 42, 0.52);
-  border-top: 1px solid rgba(242, 234, 211, 0.1);
-  border-bottom: 1px solid rgba(242, 234, 211, 0.1);
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .section-head {
-  max-width: 680px;
-  margin-bottom: 2.3rem;
+  max-width: 660px;
+  margin-bottom: 2rem;
 }
 
 .section-label {
-  font-size: 0.76rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--gold);
-  margin-bottom: 0.45rem;
+  color: var(--color-secondary);
+  margin-bottom: 0.4rem;
   display: block;
 }
 
 .section-head h2 {
-  font-size: clamp(1.65rem, 3vw, 2.25rem);
-  font-weight: 800;
-  margin-bottom: 0.55rem;
-  color: var(--cream);
+  font-size: clamp(1.55rem, 2.8vw, 2.05rem);
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 0.45rem;
 }
 
 .section-head p {
-  color: #c2cfe0;
-  font-size: 1rem;
+  color: var(--color-muted);
+  font-size: 0.98rem;
 }
 
-/* ---------- Cards on Championship Navy ---------- */
+/* ---------- Role & Info Cards ---------- */
 .card-grid-3 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.35rem;
+  gap: 1.25rem;
 }
 
 .card-grid-2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.35rem;
+  gap: 1.25rem;
 }
 
 .info-card {
-  background: linear-gradient(180deg, rgba(20, 49, 88, 0.9) 0%, rgba(12, 33, 62, 0.94) 100%);
-  border: 1px solid rgba(242, 234, 211, 0.16);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  padding: 1.6rem;
-  box-shadow: var(--shadow-md);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
-  transition: box-shadow 0.18s ease, transform 0.18s ease, border-color 0.18s ease;
+  gap: 0.75rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .info-card:hover {
-  box-shadow: var(--shadow-lg);
-  transform: translateY(-3px);
-  border-color: rgba(245, 249, 126, 0.45);
+  border-color: #B6C6DC;
+  box-shadow: var(--shadow-md);
 }
 
 .card-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 11px;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
   display: grid;
   place-items: center;
-  font-weight: 900;
-  font-size: 0.92rem;
+  font-weight: 700;
+  font-size: 0.86rem;
 }
 
 .icon-navy {
-  background: rgba(245, 249, 126, 0.16);
-  color: var(--gold);
-  border: 1px solid rgba(245, 249, 126, 0.35);
+  background: #EBF0F7;
+  color: var(--color-primary);
+  border: 1px solid #D1DCEB;
 }
 
 .icon-accent {
-  background: rgba(249, 93, 31, 0.2);
-  color: #ff9c6e;
-  border: 1px solid rgba(249, 93, 31, 0.4);
+  background: var(--accent-soft);
+  color: var(--color-secondary);
+  border: 1px solid #C7DBF7;
 }
 
 .icon-teal {
-  background: rgba(20, 184, 166, 0.2);
-  color: #6ee7d7;
-  border: 1px solid rgba(45, 212, 191, 0.4);
+  background: var(--color-success-bg);
+  color: var(--color-success);
+  border: 1px solid var(--color-success-border);
 }
 
 .info-card h3 {
-  font-size: 1.15rem;
-  font-weight: 800;
-  color: var(--cream);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-primary);
 }
 
 .info-card p {
-  color: #c6d3e4;
-  font-size: 0.94rem;
+  color: var(--color-text);
+  font-size: 0.93rem;
 }
 
 .feature-list {
   margin: 0;
   padding-left: 1.1rem;
-  color: #d3ddec;
+  color: var(--color-text);
   font-size: 0.9rem;
   display: grid;
   gap: 0.35rem;
 }
 
-/* ---------- Rules Strip ---------- */
+/* ---------- Rules Grid ---------- */
 .workflow-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -291,39 +269,39 @@
 }
 
 .workflow-step {
-  background: rgba(14, 37, 69, 0.9);
-  border: 1px solid rgba(242, 234, 211, 0.14);
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  padding: 1.35rem;
+  padding: 1.25rem;
 }
 
 .workflow-num {
-  font-size: 0.76rem;
-  font-weight: 800;
-  color: var(--gold);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--color-secondary);
   letter-spacing: 0.08em;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.45rem;
   display: block;
 }
 
 .workflow-step h3 {
-  font-size: 1.02rem;
-  color: var(--cream);
-  margin-bottom: 0.4rem;
+  font-size: 1rem;
+  color: var(--color-primary);
+  margin-bottom: 0.35rem;
 }
 
 .workflow-step p {
-  font-size: 0.89rem;
-  color: #c2cfe0;
+  font-size: 0.88rem;
+  color: var(--color-text);
 }
 
-/* ---------- Event Workflow Card (Moved to About Page) ---------- */
+/* ---------- Event Workflow Showcase (About Page) ---------- */
 .workflow-showcase {
-  background: linear-gradient(180deg, rgba(16, 42, 78, 0.96) 0%, rgba(10, 27, 50, 0.98) 100%);
-  border: 1px solid rgba(245, 200, 66, 0.28);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  padding: 2rem;
-  box-shadow: var(--shadow-lg);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-sm);
 }
 
 .workflow-showcase-header {
@@ -332,28 +310,28 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding-bottom: 1.1rem;
-  margin-bottom: 1.35rem;
-  border-bottom: 1px solid rgba(242, 234, 211, 0.12);
+  padding-bottom: 1rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .workflow-showcase-title {
-  font-size: 0.88rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--cream);
+  color: var(--color-primary);
 }
 
 .status-chip {
   font-size: 0.72rem;
-  font-weight: 800;
-  padding: 0.28rem 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.68rem;
   border-radius: var(--radius-pill);
-  background: rgba(245, 249, 126, 0.16);
-  color: var(--gold);
-  border: 1px solid rgba(245, 249, 126, 0.35);
-  letter-spacing: 0.06em;
+  background: var(--accent-soft);
+  color: var(--color-secondary);
+  border: 1px solid #C7DBF7;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
 }
 
@@ -369,98 +347,97 @@
 .pipeline-item {
   display: grid;
   grid-template-columns: 38px 1fr;
-  gap: 0.95rem;
+  gap: 0.9rem;
   align-items: start;
-  background: rgba(255, 255, 255, 0.045);
-  border: 1px solid rgba(242, 234, 211, 0.12);
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  padding: 1.15rem 1.15rem;
+  padding: 1.1rem;
 }
 
 .step-badge {
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, #ff7a29 0%, var(--flame) 100%);
-  color: #ffffff;
-  font-weight: 900;
-  font-size: 0.88rem;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background: var(--color-secondary);
+  color: var(--color-white);
+  font-weight: 700;
+  font-size: 0.86rem;
   display: grid;
   place-items: center;
-  box-shadow: 0 4px 12px rgba(249, 93, 31, 0.35);
 }
 
 .pipeline-item strong {
   display: block;
-  color: var(--cream);
-  font-size: 1rem;
-  margin-bottom: 0.25rem;
+  color: var(--color-primary);
+  font-size: 0.98rem;
+  margin-bottom: 0.2rem;
 }
 
 .pipeline-item span {
-  font-size: 0.9rem;
-  color: #c2cfe0;
+  font-size: 0.89rem;
+  color: var(--color-text);
 }
 
-/* ---------- CTA Banner ---------- */
+/* ---------- Dark Navy CTA / Contact Banner ---------- */
 .cta-banner {
-  background: linear-gradient(125deg, #173b6a 0%, #0d2340 100%);
-  border: 1px solid rgba(245, 249, 126, 0.32);
+  background: var(--color-primary);
+  color: #E2E8F0;
   border-radius: var(--radius-lg);
-  padding: 2.5rem;
+  padding: 2.25rem;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.cta-banner .section-label {
+  color: #93C5FD;
 }
 
 .cta-banner h2 {
-  color: var(--cream);
-  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
-  margin-bottom: 0.45rem;
+  color: var(--color-white);
+  font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+  margin-bottom: 0.4rem;
 }
 
 .cta-banner p {
-  color: #cdd8e8;
+  color: #CBD5E1;
   max-width: 580px;
 }
 
-/* ---------- Page Banner (About / Legal) ---------- */
+/* ---------- Page Banner (About / Contact / Legal) ---------- */
 .page-banner {
-  background:
-    radial-gradient(circle at 80% 10%, rgba(245, 200, 66, 0.14), transparent 40%),
-    radial-gradient(rgba(3, 12, 26, 0.4) 1.6px, transparent 1.6px) 0 0 / 16px 16px,
-    linear-gradient(180deg, #133560 0%, #0b2240 100%);
-  border-bottom: 1px solid rgba(242, 234, 211, 0.12);
-  padding: 3.25rem 0 2.75rem;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 2.85rem 0 2.35rem;
 }
 
 .page-banner h1 {
-  font-size: clamp(2rem, 3.8vw, 2.85rem);
-  font-weight: 900;
-  color: var(--cream);
-  margin-bottom: 0.65rem;
+  font-size: clamp(1.85rem, 3.4vw, 2.55rem);
+  font-weight: 800;
+  color: var(--color-primary);
+  margin-bottom: 0.5rem;
 }
 
 .page-banner p {
-  color: #cdd8e8;
-  font-size: 1.05rem;
-  max-width: 680px;
+  color: var(--color-muted);
+  font-size: 1rem;
+  max-width: 660px;
 }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
   .hero-stage {
     grid-template-columns: 1fr;
-    gap: 1rem;
-    min-height: auto;
+    gap: 0.85rem;
   }
   .hero-year {
     flex-direction: row;
     gap: 0.25rem;
-    font-size: 2.6rem;
+    font-size: 2.4rem;
   }
   .hero-year-right {
     display: none;
@@ -476,10 +453,10 @@
 
 @media (max-width: 640px) {
   .sportika-hero {
-    padding: 2.5rem 0 2.25rem;
+    padding: 2.4rem 0 2rem;
   }
   .section {
-    padding: 3rem 0;
+    padding: 2.75rem 0;
   }
   .card-grid-2,
   .workflow-grid {
@@ -487,6 +464,6 @@
   }
   .cta-banner,
   .workflow-showcase {
-    padding: 1.5rem;
+    padding: 1.45rem;
   }
 }
